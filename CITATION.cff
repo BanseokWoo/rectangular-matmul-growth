@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the preprint using the preferred citation below."
+title: "Length and Growth Factor for Rectangular Matrix Multiplication — Lean formalization"
+type: software
+authors:
+  - family-names: Woo
+    given-names: Banseok
+preferred-citation:
+  type: unpublished
+  title: "Length and Growth Factor for Rectangular Matrix Multiplication"
+  authors:
+    - family-names: Woo
+      given-names: Banseok
+  year: 2026
+  notes: "Preprint, 21 December 2026"
