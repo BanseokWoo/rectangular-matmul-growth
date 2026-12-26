@@ -45,7 +45,7 @@
 \medskip
 {\large Banseok Woo\par}
 \smallskip
-{\small Preprint, 21 December 2026\par}
+{\small Preprint, 21 December 2026; revised 26 December 2026\par}
 \end{center}
 
 \begin{abstract}
@@ -58,7 +58,7 @@ Among exact real bilinear formulas multiplying $m \times n$ by $n \times w$ matr
 \frac{1}{w^2} + \frac{r - D}{D} + \varepsilon^2
 \right)^{-1/4}.
 \]
-Hence $\Gamma/(Dw)$ diverges as $w \to \infty$, $r/D \to 1$, and $\varepsilon \to 0$, so exact real thin rectangular constructions of Uzna\'nski with width exponent in $(0, 1/2)$ incur at least polynomial growth-factor inflation. The proof uses cyclic-window restriction and a common orthogonal projection controlling traceless symmetric contractions, refining at $\varepsilon = 0$ to $\Gamma/(Dw) \ge \sqrt{k}\bigl(1 - (k(k+1)/2 - 1)(r - D)/D\bigr)$ for every integer $1 \le k \le w$. As a secondary application, under Liu's weighted independent product-perturbation model with exact linear maps, this yields a lower bound on the common product bit width at prescribed worst-case relative Frobenius coefficient tolerance $\xi$ whose additive improvement over the common-width specialization of Liu's eq.~(26) diverges as $w \to \infty$, $(r - D)/D \to 0$, and $\xi \to 0$ jointly. These estimates do not bound floating-point execution error. A companion Lean~4 formalization certifies the fourth-power form of the main theorem.
+Hence $\Gamma/(Dw)$ diverges as $w \to \infty$, $r/D \to 1$, and $\varepsilon \to 0$, so, assuming Uzna\'nski's Theorem~1.1, the real specializations of his thin rectangular constructions with width exponent in $(0, 1/2)$ incur at least polynomial growth-factor inflation. The proof uses cyclic-window restriction and a common orthogonal projection controlling traceless symmetric contractions, refining at $\varepsilon = 0$ to $\Gamma/(Dw) \ge \sqrt{k}\bigl(1 - (k(k+1)/2 - 1)(r - D)/D\bigr)$ for every integer $1 \le k \le w$. As a secondary application, under Liu's independent box perturbation model with exact linear maps, this yields a lower bound on the common product bit width at prescribed worst-case relative Frobenius coefficient tolerance $\xi$ whose additive improvement over the common-width specialization of Liu's eq.~(26) diverges as $w \to \infty$, $(r - D)/D \to 0$, and $\xi \to 0$ jointly. These estimates do not bound floating-point execution error. A companion Lean~4 formalization certifies the fourth-power form of the main theorem.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -124,7 +124,7 @@ As shown in Section~\ref{sec:prelim}, every exact real bilinear formula for $T_{
 \begin{equation}\label{eq:baseline-intro}
 \Gamma(\mathcal{D}) \ge (1 - \varepsilon) Dw.
 \end{equation}
-When $\varepsilon = 0$, the baseline \eqref{eq:baseline-intro} specializes to $\Gamma(\mathcal{D}) \ge Dw$. This lower bound equals the tensor nuclear norm of $T_{m,n,w}$ computed by Derksen~\cite[Cor.~1.10 of the arXiv version]{derksen-2016}, and equality holds for the length-$Dw$ classical decomposition formed by the unit-norm terms $E_{ij} \otimes E_{jh} \otimes E_{ih}$. In earlier work, Coppersmith~\cite{coppersmith-1982} studied thin rectangular matrix multiplication. Recent constructions in rectangular matrix multiplication, notably the thin algorithms of Uzna\'nski \cite[Thm.~1.1]{uznanski-2026}, achieve far shorter lengths near the elementary floor $r = D$ even as the width $w$ grows. Our main result establishes a quantitative lower bound showing that along any family of real formulas with $w \to \infty$, vanishing relative excess $r/D - 1 \to 0$, and vanishing error $\varepsilon \to 0$, the growth factor $\Gamma(\mathcal{D})$ must exceed the baseline $Dw$ by a diverging factor.
+When $\varepsilon = 0$, the baseline \eqref{eq:baseline-intro} specializes to $\Gamma(\mathcal{D}) \ge Dw$. This lower bound equals the tensor nuclear norm of $T_{m,n,w}$ computed by Derksen~\cite[Cor.~1.10 of the arXiv version]{derksen-2016}, and equality holds for the length-$Dw$ classical decomposition formed by the unit-norm terms $E_{ij} \otimes E_{jh} \otimes E_{ih}$. In earlier work, Coppersmith~\cite{coppersmith-1982} studied thin rectangular matrix multiplication. Recent constructions in rectangular matrix multiplication, notably the thin algorithms of Uzna\'nski \cite[Thm.~1.1]{uznanski-2026}, are stated to achieve far shorter lengths near the elementary floor $r = D$ even as the width $w$ grows. Our main result establishes a quantitative lower bound showing that along any family of real formulas with $w \to \infty$, vanishing relative excess $r/D - 1 \to 0$, and vanishing error $\varepsilon \to 0$, the growth factor $\Gamma(\mathcal{D})$ must exceed the baseline $Dw$ by a diverging factor.
 
 Whether fast bilinear schemes for matrix multiplication inevitably pay a price in numerical stability is a longstanding question, explored by Miller \cite{miller-1974} and illustrated by empirical tradeoffs between operation counts and stability factors in small formats \cite{ballard-2016}. Among the works we examined, we did not find the same or an equivalent quantitative inequality bounding the Frobenius growth factor in terms of the output width $w$, the length excess $(r-mn)/(mn)$, and the normalized coefficient residual $\varepsilon$.
 
@@ -148,25 +148,27 @@ The \hyperref[sec:roadmap]{proof roadmap} outlines Theorem~\ref{thm:main}. Corol
 \left(1 - \left(\frac{k(k+1)}{2} - 1\right)\frac{r - D}{D}\right)
 \qquad (1 \le k \le w).
 \]
-As a secondary application in Section~\ref{sec:box}, Corollary~\ref{cor:bits} applies only under exact linear maps and independent product perturbations to show that the additive gain in the common product bit-width lower bound over the common-width specialization of eq.~(26) of \cite{liu-2026} diverges in the joint limit $w \to \infty$, $\delta = (r-D)/D \to 0$, and worst-case relative Frobenius coefficient tolerance $\xi \to 0$. Appendix~\ref{app:lean} documents the Lean~4 formalization of Theorem~\ref{thm:main}.
+As a secondary application in Section~\ref{sec:box}, Corollary~\ref{cor:bits} applies only under the independent box perturbation model with exact linear maps to show that the additive gain in the common product bit-width lower bound over the common-width specialization of eq.~(26) of \cite{liu-2026} diverges in the joint limit $w \to \infty$, $\delta = (r-D)/D \to 0$, and worst-case relative Frobenius coefficient tolerance $\xi \to 0$. Appendix~\ref{app:lean} documents the Lean~4 formalization of Theorem~\ref{thm:main}.
 
-By symmetry of the three legs of $T_{m,n,w}$ under cyclic permutation and transposition, the condition $w \le \min(m, n)$ simply designates the smallest of the three matrix dimensions as $w$. The hypothesis $r \ge mn$ is automatic for exact formulas by Lemma~\ref{lem:exact-length}. For approximate formulas with $r < mn$, appending $mn - r$ zero terms preserves $\widehat{T}$, $\varepsilon$, and $\Gamma(\mathcal{D})$, allowing Theorem~\ref{thm:main} to be applied to the padded decomposition of length $r' = D$ and zero relative excess $(r' - D)/D = 0$.
+By symmetry of the three legs of $T_{m,n,w}$ under cyclic permutation and transposition, the condition $w \le \min(m, n)$ simply designates the smallest of the three matrix dimensions as $w$. It is not used in the proofs and only fixes which dimension is called $w$. The hypothesis $r \ge mn$ is automatic for exact formulas by Lemma~\ref{lem:exact-length}. For approximate formulas with $r < mn$, appending $mn - r$ zero terms preserves $\widehat{T}$, $\varepsilon$, and $\Gamma(\mathcal{D})$, allowing Theorem~\ref{thm:main} to be applied to the padded decomposition of length $r' = D$ and zero relative excess $(r' - D)/D = 0$.
 
 \subsection*{Related work}
 
-Error bounds for Strassen multiplication~\cite{strassen-1969} go back to Brent \cite{brent-1970}. For general background on rounding error analysis, see Higham~\cite{higham-2002}. Miller \cite[Def.~1 and Thm.~3.5]{miller-1974} studied constant-free polynomial programs using addition, subtraction and multiplication. His strong stability condition controls first-order sensitivity componentwise. Requiring it for all outputs forces at least $n^3$ multiplications for two $n\times n$ matrices \cite[Ex.~4.4]{miller-1974}. In our rectangular setting, counting the distinct input pairs across all outputs in Miller's Conclusion~2 \cite[Sec.~4]{miller-1974} gives the corresponding lower bound $mnw$. The abstract of the journal article \cite{miller-1975} also reports the square case. We use the conference version for the definitions and proofs. This result is a qualitative precursor to our question. We bound the normwise Frobenius growth factor for lengths near $mn$. Our inequality gives no lower bound on actual rounding error.
+Error bounds for Strassen multiplication~\cite{strassen-1969} go back to Brent \cite{brent-1970}. For general background on rounding error analysis, see Higham~\cite{higham-2002}. Miller \cite[Def.~1 and Thm.~3.5]{miller-1974} studied constant-free polynomial programs using addition, subtraction and multiplication. His strong stability condition controls first-order sensitivity componentwise. Requiring it for all outputs forces at least $n^3$ multiplications for two $n\times n$ matrices \cite[Ex.~4.4]{miller-1974}. In our rectangular setting, we observe that counting the distinct input pairs across all outputs in Miller's Conclusion~2 \cite[Sec.~4]{miller-1974} gives the corresponding lower bound $mnw$. The abstract of the journal article \cite{miller-1975} also reports the square case. We use the conference version for the definitions and proofs. This result is a qualitative precursor to our question. We bound the normwise Frobenius growth factor for lengths near $mn$. Our inequality gives no lower bound on actual rounding error.
 
 Bini and Lotti \cite[Def.~2.1 and eq.~(3.8)]{bini-lotti-1980} define a stability factor by counting terms in the expansion of each output of the base scheme and taking the maximum over outputs. This factor enters an upper bound on entrywise absolute roundoff errors for recursive square matrix multiplication and differs from our $\Gamma$. Demmel et al.\ \cite{ddhk-2007} established normwise stability for a broad class of recursive algorithms. Dumitriu et al.\ \cite[Thm.~4.6]{dumitriu-2026} establish a forward error upper bound in the maximum-entry norm for a floating-point implementation of Bini's approximate-to-exact interpolation procedure applied to arbitrary precision approximate matrix multiplication with alternative bases. Ballard et al.\ \cite{ballard-2016} observed performance and stability tradeoffs in their nonexhaustive $\langle 4,2,3\rangle$ search. Our general inequality quantifies a related tradeoff via formula length and Frobenius growth factor, quantities distinct from runtime and their stability factor $E$.
 
-The growth factor \eqref{eq:gamma-def} coincides with the Frobenius $\ell_1$ sum of term norms studied across several lines of research on bilinear algorithms and tensor decompositions. Derksen \cite[Cor.~1.10 of the arXiv version]{derksen-2016} computed the nuclear norm of the matrix multiplication tensor $T_{m,n,w}$ to be $mnw$ and its spectral norm to be $1$, establishing the length-independent lower bound $\Gamma(\mathcal{D}) \ge Dw$ for exact decompositions. Dai and Lim \cite[Def.~3.1, Prop.~3.2, Thm.~3.3 in the preprint]{dai-lim-2023} connected tensor nuclear norm minimization to numerical stability of bilinear algorithms and proved forward rounding-error upper bounds governed by this growth factor. Turner \cite[Def.~15 and Sec.~3.4]{turner-2021} investigated the same sum of factor-norm products and its minimization on the orbit of a fixed algorithm. In the same discussion, Turner~\cite[Sec.~3.4]{turner-2021} also remarks that the nuclear rank of the $n \times n$ matrix multiplication tensor equals $n^3$ and is attained by the standard algorithm. Friedland and Lim~\cite[Sec.~4, eq.~(14)]{friedland-lim} define the nuclear rank of a tensor as the minimum number of rank-one terms in a decomposition attaining its nuclear norm, and the present work studies decompositions of near-minimal bilinear length that need not attain that norm.
+The growth factor \eqref{eq:gamma-def} coincides with the Frobenius $\ell_1$ sum of term norms studied across several lines of research on bilinear algorithms and tensor decompositions. Derksen \cite[Cor.~1.10 of the arXiv version]{derksen-2016} computed the nuclear norm of the matrix multiplication tensor $T_{m,n,w}$ to be $mnw$ and its spectral norm to be $1$, establishing the length-independent lower bound $\Gamma(\mathcal{D}) \ge Dw$ for exact decompositions. Dai and Lim \cite[Def.~3.1, Prop.~3.2, Thm.~3.3 in the preprint]{dai-lim-2023} connected tensor nuclear norm minimization to numerical stability of bilinear algorithms and proved forward rounding-error upper bounds governed by this growth factor. Turner \cite[Def.~15 and Sec.~3.4]{turner-2021} investigated the same sum of factor-norm products and its minimization on the orbit of a fixed algorithm. In the same discussion, Turner~\cite[Sec.~3.4]{turner-2021} also remarks that the nuclear rank of the $n \times n$ matrix multiplication tensor equals $n^3$ and is attained by the standard algorithm. Friedland and Lim~\cite[Sec.~4, eq.~(4.3)]{friedland-lim} define the nuclear rank of a tensor as the minimum number of rank-one terms in a decomposition attaining its nuclear norm, and the present work studies decompositions of near-minimal bilinear length that need not attain that norm.
+
+For square matrices of side $n$, two research notes posted in a public repository in December 2026 \cite{nielsen-2026a,nielsen-2026b} study the same growth factor for exact real or complex formulas of length $r$. The first proves $n^3 - r \le 3\sqrt{2n\Gamma(\Gamma - n^3)} + (8 + \sqrt{12r})(\Gamma - n^3)$ \cite[Thm.~2]{nielsen-2026a}, so every length $r < n^3$ forces $\Gamma > n^3$. For real decompositions it also gives a lower bound on the relative root-mean-square error under independent stochastic rounding of the products alone \cite[Thm.~5]{nielsen-2026a}. The second proves an explicit additive penalty when $64r \le n^3$ \cite[Thm.~1]{nielsen-2026b}, and a Lean documentation note in the same repository states $n^5 \le r(n^2 + 90(\Gamma - n^3))$ \cite{nielsen-2026c}. Thus \cite[Thm.~2]{nielsen-2026a} and \cite{nielsen-2026c} give a strict additive penalty at every length $r < n^3$. Our bounds give nothing beyond the nuclear baseline for exact square formulas: Landsberg's rank bound gives $\delta \ge 3/2 - 3/n$ when $m = n = w$ (Section~\ref{sec:limits}), and for $n = 2$ the rank is $7$, so $\delta \ge 3/4$, whereas Theorem~\ref{thm:main} exceeds the baseline only when $w^{-2} + \delta < (3/10)^4$ and Corollary~\ref{cor:finite} only when $\delta < (2 - \sqrt{2})/4$. Their nontrivial exact applications concern rectangular shapes, such as the thin regime of Section~\ref{sec:consequences}, where, assuming Uzna\'nski's Theorem~1.1~\cite{uznanski-2026}, the length can approach $mn$.
 
 For the small-format case of exact real $2 \times 2$ seven-product matrix multiplication, Dumas, Pernet, and Sedoglavic analyzed and bounded the growth factor $\Gamma$ in~\cite[Cor.~20]{dumas-pernet-sedoglavic-2024}, and in their preprint~\cite{dumas-pernet-sedoglavic-2026} (\texttt{arXiv:2506.19405v1}) they defined the Frobenius-norm growth factor in eq.~(92) and established the lower bound $\Gamma > 11.7554696$ in Corollary~33. More recently, Xie et~al.\ \cite[Appendix~C, eq.~(C.1)]{xie} reported the exact minimum $2\sqrt{2} + 16/\sqrt{3}$ for this same Frobenius-norm sum over all exact real seven-term decompositions, distinct from the other stability metrics analyzed in the rest of their paper. Whereas that line of work optimizes stability along the fixed Strassen orbit of exact real $2\times 2$ seven-product schemes, our inequality spans varying rectangular dimensions with explicit dependence on length excess and coefficient residual, addressing a complementary regime without superseding orbit-specific bounds.
 
-In the study of border rank and approximate decompositions, de Silva and Lim \cite[Prop.~4.8]{desilva-lim-2008} showed that if a sequence of decompositions of fixed length strictly below the rank of a fixed target tensor converges to that tensor, then the maximum norm among its rank-one terms must diverge. Andreini et~al.\ \cite[Lem.~12]{andreini-2026} used the same pair $(\varepsilon, \Gamma)$ (denoted $\rho$ and $W$) to study convergent sequences with bounded growth factor for a fixed target tensor. In a related direction, Liu \cite[\S2.1, eq.~(4)]{liu-2026} studied precision complexity from border rank to quantization via the residual tensor and a weighted sum of squares of rank-one norms, which differs from the sum of rank-one Frobenius norms defining $\Gamma(\mathcal{D})$. Section~\ref{sec:box} links our growth-factor bounds to the biased endpoints following eq.~(26) in Liu's proof of Proposition~3~\cite{liu-2026}, where eq.~(26) bounds $\sum_{i=1}^r (4^{b_i}-1)$. With exact linear maps and weighted independent product perturbations, Corollary~\ref{cor:bits} derives a common bit-width lower bound whose additive gain over the common-width specialization of eq.~(26) diverges when $w \to \infty$, $\delta = (r - D)/D \to 0$, and the worst-case relative Frobenius coefficient tolerance $\xi \to 0$ jointly. Tichavsk\'y, Phan, and Cichocki~\cite[Sec.~4.1]{tichavsky} numerically investigate constrained CP approximations of small matrix multiplication tensors with a fixed parameter-vector norm, which differs from $\Gamma(\mathcal{D})$.
+In the study of border rank and approximate decompositions, de Silva and Lim \cite[Prop.~4.8]{desilva-lim-2008} showed that if a sequence of decompositions of fixed length strictly below the rank of a fixed target tensor converges to that tensor, then the maximum norm among its rank-one terms must diverge. Andreini et~al.\ \cite[Lem.~12]{andreini-2026} used the same pair $(\varepsilon, \Gamma)$ (denoted $\rho$ and $W$) to study convergent sequences with bounded growth factor for a fixed target tensor. In a related direction, Liu \cite[\S2.1, eq.~(4)]{liu-2026} studied precision complexity from border rank to quantization via the residual tensor and a weighted sum of squares of rank-one norms, which differs from the sum of rank-one Frobenius norms defining $\Gamma(\mathcal{D})$. Section~\ref{sec:box} links our growth-factor bounds to the biased endpoints following eq.~(26) in Liu's proof of Proposition~3~\cite{liu-2026}, where eq.~(26) bounds $\sum_{i=1}^r (4^{b_i}-1)$. Under the independent box perturbation model with exact linear maps, Corollary~\ref{cor:bits} derives a common bit-width lower bound whose additive gain over the common-width specialization of eq.~(26) diverges when $w \to \infty$, $\delta = (r - D)/D \to 0$, and the worst-case relative Frobenius coefficient tolerance $\xi \to 0$ jointly. Tichavsk\'y, Phan, and Cichocki~\cite[Sec.~4.1]{tichavsky} numerically investigate constrained CP approximations of small matrix multiplication tensors with a fixed parameter-vector norm, which differs from $\Gamma(\mathcal{D})$. Vermeylen and Van Barel~\cite{vermeylen-vanbarel-2023} use an augmented Lagrangian method for a constrained least-squares problem to find discrete and parameterized polyadic decompositions of matrix multiplication tensors, aiming at faster and more stable algorithms.
 
 Brockett and Dobkin studied matrix multiplication with logarithmic inner dimension in~\cite{brockett-1976} and later published an erratum in~\cite{brockett-1978}. On the upper-bound side for bilinear rank, Lee \cite[Thm.~1.1]{lee-2026} showed that for fixed $0 \le \alpha < 2/(5 \log_2 5)$, every field $F$, and every $N \ge 1$, multiplying $N \times N$ by $N \times \lfloor N^\alpha \rfloor$ matrices has bilinear rank at most $C_\alpha N^2$. Over any nonzero commutative ring with identity, Tunc \cite[Thm.~1]{tunc-2026} showed that for fixed $0 < \sigma < 1$ and integers $m, n > 1$ and $w \ge 1$ satisfying $\log_m w + \log_n w \le \sigma$, multiplying $m \times n$ by $n \times w$ matrices admits an integer formula of length $O_\sigma(mn)$. This estimate permits a constant factor greater than one. Lee's bound alone permits a positive constant relative length excess $(r-N^2)/N^2$, so our inequality does not force divergence for his construction on that evidence alone.
 
-For lengths asymptotic to the elementary lower bound, Uzna\'nski \cite[Thm.~1.1]{uznanski-2026} proved that for fixed $0 \le \beta < 1/2$ there exists $\lambda > 0$ such that over every field and for $N \ge 2$, multiplying $N \times N$ by $N \times \lfloor N^\beta \rfloor$ matrices requires at most $N^2(1 + O_\beta(N^{-\lambda}))$ bilinear products within $O_\beta(N^2)$ field operations.
+For lengths asymptotic to the elementary lower bound, Uzna\'nski \cite[Thm.~1.1]{uznanski-2026} states that for fixed $0 \le \beta < 1/2$ there exists $\lambda > 0$ such that over every field and for $N \ge 2$, multiplying $N \times N$ by $N \times \lfloor N^\beta \rfloor$ matrices requires at most $N^2(1 + O_\beta(N^{-\lambda}))$ bilinear products within $O_\beta(N^2)$ field operations.
 
 The result of de Silva and Lim~\cite[Prop.~4.8]{desilva-lim-2008} treats a fixed target tensor and a fixed length below its rank. Our Theorem~\ref{thm:main} gives a quantitative lower bound on normalized growth in growing dimensions, even for exact formulas.
 
@@ -248,7 +250,7 @@ a = \frac{1}{w^2} + \delta + \varepsilon^2 > 0.
 
 Fix a cyclic window of size $k$, let $A$ be the matrix of first factors, and let $U=U_I$ have columns $u_\nu$ formed from normalized last factors. Each symmetric $k\times k$ matrix $H$ induces a normalized contraction $U_H$ satisfying $U_H A=(\operatorname{tr} H)I_D+E_H$. For an exact formula all $E_H$ vanish, so $UA=kI_D$ makes $\operatorname{im} A$ and $\ker U$ complementary with $\dim\ker U=r-D$, and $U_H$ vanishes on $\operatorname{im} A$ for symmetric traceless $H$. Projecting away the span of $U_H\ker U$ over a basis of $p=k(k+1)/2-1$ such $H$ costs at most $p(r-D)$ dimensions and yields an orthogonal projector $Q$ with $QU_H=0$ for all symmetric traceless $H$. Passing to an orthonormal eigenbasis of $B_\nu^T B_\nu$ and applying H\"older's inequality gives $\norm{Q u_\nu}_2\le 1/\sqrt{k}$, while $\operatorname{tr}(QUA)=k\operatorname{rank} Q$ forces the exact lower bound.
 
-In the approximate setting, pruning singular directions above $\tau k$ for $E_I$ and above $\alpha$ for the transpose of the stacked traceless error map retains every bilinear term and replaces $\ker U$ by a compressed kernel. Because the trace and traceless error blocks are orthogonal, their squared Frobenius norms share the per-window residual $\eta_u^2$, replacing the sum of the two pruning coefficients by their maximum in the combined dimension loss. Each window $u$ retains a window-specific projector $Q$ and projected column bound $L(\alpha/(1-\tau))/\sqrt{k}$. Averaging the per-window inequalities using the mean bound $\varepsilon^2$ on $\eta_u^2$, with $k$ of order $a^{-1/2}$ for small $a$, yields the main $3/10$ lower bound.
+In the approximate setting, pruning singular directions above $\tau k$ for $E_I$ and above $\alpha$ for the transpose of the stacked traceless error map retains every bilinear term and replaces $\ker U$ by a compressed kernel. Because the trace and traceless error blocks are orthogonal, their squared Frobenius norms share the per-window residual $\eta_u^2$, replacing the sum of the two pruning coefficients by their maximum in the combined dimension loss. Each window $u$ retains a window-specific projector $Q$ and projected column bound $L(\alpha/(1-\tau))/\sqrt{k}$, where $L(t) = \sqrt{(1 + \sqrt{1 + 4t^2})/2}$ is the function defined in Theorem~\ref{thm:window}. Averaging the per-window inequalities using the mean bound $\varepsilon^2$ on $\eta_u^2$, with $k$ of order $a^{-1/2}$ for small $a$, yields the main $3/10$ lower bound.
 
 \section{Proof of the Main Theorem}\label{sec:proof}
 
@@ -419,7 +421,7 @@ Let $m, n, w, r \in \N$ satisfy $2 \le w \le \min(m, n)$, $r \ge D = mn$, and $\
 \ge
 \frac{3Dw}{10 \cdot 2^{1/4}} \min\bigl\{\sqrt{w}, \, \delta^{-1/4}\bigr\},
 \end{equation}
-interpreting $\delta^{-1/4}$ as $+\infty$ if $\delta = 0$.
+where necessarily $\delta > 0$: for $w \ge 2$ no exact formula has length $D$, because in a length-$D$ decomposition the rank-one terms $\vect(B_\nu)\vect(C_\nu)^\top$ would have to lie in the span of the $D$ linearly independent slices $\sum_{h=1}^w \vect(E_{jh})\vect(E_{ih})^\top$ of $T_{m,n,w}$, whose nonzero elements have rank at least $w$.
 \item Along any sequence of real bilinear formulas $\mathcal{D}_q$ for $T_{m_q, n_q, w_q}$ of arbitrary lengths $r_q \ge 1$ with $2 \le w_q \le \min(m_q, n_q)$, if $w_q \to \infty$, $r_q / (m_q n_q) \to 1$, and $\varepsilon_q \to 0$, then
 \begin{equation}\label{eq:div-limit}
 \frac{\Gamma(\mathcal{D}_q)}{m_q n_q w_q} \longrightarrow \infty.
@@ -535,6 +537,8 @@ N^{2 + \beta + \min\{\beta/2, \, \lambda_\beta/4\}}.
 Dividing by $N^2 w \le N^{2+\beta}$ gives the normalized lower bound.
 \end{proof}
 
+The proof uses $\beta < 1/2$ only through $w \le N$, which holds for every $\beta \le 1$. The restriction $\beta < 1/2$ is imposed only to match the range of Uzna\'nski's theorem in Remark~\ref{rem:uznanski}.
+
 \begin{remark}[Combination with Uzna\'nski's theorem]\label{rem:uznanski}
 Theorem~1.1 of Uzna\'nski \cite{uznanski-2026} gives, for every fixed $0 \le \beta < 1/2$ and some $\lambda > 0$ depending on $\beta$, a circuit over any field multiplying an $N \times N$ matrix by an $N \times \lfloor N^\beta \rfloor$ matrix ($N \ge 2$) using at most $N^2(1 + O_\beta(N^{-\lambda}))$ bilinear products. In that model the circuit forms linear combinations of each input, multiplies pairs of those combinations, and linearly recombines the results, so each bilinear product corresponds to one rank-at-most-one term. Specializing to $\R$ yields an external family of exact real bilinear formulas satisfying \eqref{eq:thin-length-hyp} for every fixed $0 < \beta < 1/2$.
 
@@ -554,7 +558,7 @@ The second term in \eqref{eq:combined} surpasses the nuclear baseline $1 - \vare
 Three structural limitations remain. First, $\Gamma(\mathcal{D})$ enters forward rounding-error upper bounds~\cite{dai-lim-2023,dumas-pernet-sedoglavic-2026}, so a lower bound on $\Gamma(\mathcal{D})$ does not imply a lower bound on actual floating-point execution error. Second, our proof relies on real Euclidean inner products and orthogonal projections, leaving finite fields unaddressed even though thin constructions also operate there~\cite{lee-2026,uznanski-2026}. Third, the optimal constant and the sharp dependence on $w$, $\delta$, and $\varepsilon$ remain open. These limitations suggest four open directions.
 
 \begin{enumerate}
-\item \emph{Sharp exponents.} Determine the optimal scaling of $\Gamma(\mathcal{D})/(Dw)$ in $w$, $\delta$, and $\varepsilon$. At $\varepsilon = 0$, Theorem~\ref{thm:main} and Corollary~\ref{cor:divergence} give $\Omega(\sqrt{w})$ when $\delta = o(w^{-2})$, and $\Omega(\delta^{-1/4})$ when $\delta = o(1)$ with $w^{-2} = o(\delta)$.
+\item \emph{Sharp exponents.} Determine the optimal scaling of $\Gamma(\mathcal{D})/(Dw)$ in $w$, $\delta$, and $\varepsilon$. At $\varepsilon = 0$, Theorem~\ref{thm:main} and Corollary~\ref{cor:divergence} give $\Omega(\sqrt{w})$ when $\delta = o(w^{-2})$, and $\Omega(\delta^{-1/4})$ when $\delta = o(1)$ with $w^{-2} = o(\delta)$. For exact formulas, $\delta$ is bounded below by rank lower bounds for $T_{m,n,w}$. The argument after~\eqref{eq:exact-min} gives only $r \ge D + 1$, that is, $\delta \ge 1/D$. Since the rank of $T_{m,n,w}$ is invariant under permutations of $(m, n, w)$ and its real rank is at least its complex rank, Landsberg's bound~\cite[Thm.~1.1 of the arXiv version, with $p = 1$]{landsberg-2014} gives $r \ge n^2 + \frac{3}{2}nw - 3n$ for $m = n$, so $\delta \ge 3(w - 2)/(2n)$. In that case the factor $\delta^{-1/4}$ in~\eqref{eq:exact-min} is at most $\bigl(2n/(3(w - 2))\bigr)^{1/4}$ for $w \ge 3$, which limits what Theorem~\ref{thm:main} alone can certify for exact formulas. Determining the smallest $\delta$ attainable by exact formulas with controlled growth factor is part of this problem.
 \item \emph{Explicit thin constructions.} Evaluate the growth factors achieved by concrete real realizations of the thin circuits of Uzna\'nski~\cite{uznanski-2026} (cf.\ Corollary~\ref{cor:thin} and Remark~\ref{rem:uznanski}) and the $O_\alpha(N^2)$-length algorithms of Lee~\cite{lee-2026}.
 \item \emph{Constant-overhead regime.} Decide whether some fixed $c > 0$ allows exact real formulas of length $r \le (1 + c)D$ to keep $\Gamma(\mathcal{D})/(Dw)$ bounded as $w \to \infty$.
 \item \emph{Entrywise norms and execution error.} Establish analogous tradeoffs as $w \to \infty$ and $r/D \to 1$ for $\ell_\infty$ coefficient magnitudes, rational bit complexity, or physical floating-point rounding error.
@@ -776,11 +780,11 @@ Whenever $b_j = 0$, we have $d_j = 0$. Whenever $b_j > 0$, Cauchy--Schwarz gives
 \]
 because $\sum_{j=1}^k b_j^2 = \fnorm{B}^2 \le 1$, $\sum_{j=1}^k \norm{Cv_j}_2^2 = \fnorm{C}^2 \le 1$, and Bessel's inequality for $\{q_j \mid b_j > 0\}$ gives $\sum_{b_j > 0} \norm{Zq_j}_2^2 \le \fnorm{Z}^2 = 1$.
 
-Set $\bar d = h/k > 0$, $a_j = d_j - \bar d$ for $j \in [k]$, and $a = (a_1, \dots, a_k) \in \R^k$. Define $H = \sum_{j=1}^k a_j v_j v_j^\top \in \R^{k \times k}$. Then $H^\top = H$, $\tr H = \sum_{j=1}^k d_j - k\bar d = 0$, so $H \in \mathcal{H}_0$, and $\fnorm{H} = \norm{a}_2$. Since $\sum_{j=1}^k a_j = 0$ and $Q\vect(Z) = \vect(Z)$, applying \eqref{eq:window-traceless} gives
+Set $\bar d = h/k > 0$, $\zeta_j = d_j - \bar d$ for $j \in [k]$, and $\zeta = (\zeta_1, \dots, \zeta_k) \in \R^k$. Define $H = \sum_{j=1}^k \zeta_j v_j v_j^\top \in \R^{k \times k}$. Then $H^\top = H$, $\tr H = \sum_{j=1}^k d_j - k\bar d = 0$, so $H \in \mathcal{H}_0$, and $\fnorm{H} = \norm{\zeta}_2$. Since $\sum_{j=1}^k \zeta_j = 0$ and $Q\vect(Z) = \vect(Z)$, applying \eqref{eq:window-traceless} gives
 \[
-\norm{a}_2^2
+\norm{\zeta}_2^2
 =
-\sum_{j=1}^k a_j d_j
+\sum_{j=1}^k \zeta_j d_j
 =
 \fip{Z}{CHB^\top}
 =
@@ -788,9 +792,9 @@ Set $\bar d = h/k > 0$, $a_j = d_j - \bar d$ for $j \in [k]$, and $a = (a_1, \do
 \le
 \norm{Q U_H e_\nu}_2
 \le
-\frac{\alpha \norm{a}_2}{(1-\tau)k}.
+\frac{\alpha \norm{\zeta}_2}{(1-\tau)k}.
 \]
-Therefore $\norm{a}_2 \le \alpha/[(1-\tau)k] = t/k$, which also holds when $a = 0$. Applying H\"older's inequality with conjugate exponents $4/3$ and $4$ gives
+Therefore $\norm{\zeta}_2 \le \alpha/[(1-\tau)k] = t/k$, which also holds when $\zeta = 0$. Applying H\"older's inequality with conjugate exponents $4/3$ and $4$ gives
 \[
 h
 =
@@ -801,15 +805,15 @@ h
 \left(\sum_{j=1}^k |d_j|^{2/3}\right)^{3/4}
 \left(\sum_{j=1}^k d_j^2\right)^{1/4}.
 \]
-Since $\sum_{j=1}^k |d_j|^{2/3} \le 1$, raising both sides to the fourth power and expanding $d_j = \bar d + a_j$ with $\sum_{j=1}^k a_j = 0$ yields
+Since $\sum_{j=1}^k |d_j|^{2/3} \le 1$, raising both sides to the fourth power and expanding $d_j = \bar d + \zeta_j$ with $\sum_{j=1}^k \zeta_j = 0$ yields
 \[
 h^4
 \le
 \sum_{j=1}^k d_j^2
 =
-k\bar d^2 + \sum_{j=1}^k a_j^2
+k\bar d^2 + \sum_{j=1}^k \zeta_j^2
 =
-\frac{h^2}{k} + \norm{a}_2^2
+\frac{h^2}{k} + \norm{\zeta}_2^2
 \le
 \frac{h^2}{k} + \frac{t^2}{k^2}.
 \]
@@ -817,16 +821,23 @@ Put $x = \sqrt{k}\,h > 0$. Multiplying by $k^2$ gives $x^4 \le x^2 + t^2$. Becau
 
 \medskip
 \noindent\emph{Step 5. Trace recovery and cyclic averaging.}
-Since $Q$ is an orthogonal projection on $\R^D$, we have $\tr Q = \rk Q$ and $\fnorm{Q} = \sqrt{\rk Q} \le \sqrt{D}$. By \eqref{eq:M-id}, \eqref{eq:EI-frob}, \eqref{eq:normalized}, Cauchy--Schwarz, and $\norm{Qu_\nu}_2 \le L(t)/\sqrt{k}$,
+Since $Q$ is an orthogonal projection on $\R^D$, we have $\tr Q = \rk Q$ and $\fnorm{Q} = \sqrt{\rk Q}$, while \eqref{eq:rho-sigma} gives $\fnorm{E_I} = k\sqrt{\rho D}$. By \eqref{eq:M-id}, \eqref{eq:normalized}, Cauchy--Schwarz, and $\norm{Qu_\nu}_2 \le L(t)/\sqrt{k}$,
 \begin{align*}
-k\rk Q - \eta k D
+k\rk Q - k\sqrt{\rho D \rk Q}
 &\le k\tr Q + \fip{Q}{UA - kI_D}
  = \tr(QUA) \\
 &= \sum_{\nu=1}^r \ip{Qu_\nu}{\vect(A_\nu)}
  \le \sum_{\nu=1}^r \norm{Qu_\nu}_2 \fnorm{A_\nu}
  \le \frac{L(t)}{\sqrt{k}}\, G_*.
 \end{align*}
-Combining these inequalities and substituting \eqref{eq:window-rank-Q} yields, for each shift $u \in \{0, 1, \dots, w-1\}$,
+Dividing by $Dk$ gives
+\[
+\frac{G_*}{Dk}
+\ge
+\frac{\sqrt{k}}{L(t)}
+\left(\frac{\rk Q}{D} - \sqrt{\frac{\rho \rk Q}{D}}\right).
+\]
+Since $\rk Q \le D$ and $0 \le \rho \le \rho + \sigma = \eta^2$, we have $\sqrt{\rho \rk Q / D} \le \sqrt{\rho} \le \eta$, so this bound, which Appendix~\ref{app:lean} uses in its paper derivation of the window inequality checked in Lean, implies the weaker form with $\rk Q/D - \eta$ in parentheses. Combining it with \eqref{eq:window-rank-Q} yields, for each shift $u \in \{0, 1, \dots, w-1\}$,
 \[
 \frac{\Gamma_u}{Dk}
 \ge
@@ -874,24 +885,24 @@ Exactness forces $r \ge D$ by Lemma~\ref{lem:exact-length}, so $\delta \ge 0$. A
 
 \section{Product-Perturbation Bit-Width Bounds}\label{sec:box}
 
-In this section we translate our growth-factor bounds into bit-width lower bounds under the independent box perturbation model of Liu~\cite[Sec.~2.1 and Prop.~3]{liu-2026}. Set $h = Dw$, the classical product count for $T_{m,n,w}$, so that $\fnorm{T_{m,n,w}}^2 = h$. Consider an arbitrary real bilinear formula $\mathcal{D} = (A_i, B_i, C_i)_{i=1}^r$ for $T_{m,n,w}$ with rank-at-most-one terms $S_i = A_i \otimes B_i \otimes C_i$ and nominal tensor $\widehat{T} = \sum_{i=1}^r S_i$. Biased formulas are allowed, so the nominal residual $\widehat{T} - T_{m,n,w}$ may be nonzero. All input and output linear maps are evaluated exactly, while each product $i \in \{1, \dots, r\}$ is independently scaled by $1 + \delta_i$ with $\delta_i \in [-u_i, u_i]$ and worst-case relative radius $u_i = 2^{-b_i}$ for a finite nonnegative real parameter $b_i \ge 0$. For $\omega = (\delta_1, \dots, \delta_r)$ in the perturbation box $\Omega = \prod_{i=1}^r [-u_i, u_i]$, the perturbed tensor is
+In this section we translate our growth-factor bounds into bit-width lower bounds under the independent box perturbation model of Liu~\cite[Sec.~2.1 and Prop.~3]{liu-2026}. Recall that $Dw$ is the classical product count for $T_{m,n,w}$ and that $\fnorm{T_{m,n,w}}^2 = Dw$. Consider an arbitrary real bilinear formula $\mathcal{D} = (A_i, B_i, C_i)_{i=1}^r$ for $T_{m,n,w}$ with rank-at-most-one terms $S_i = A_i \otimes B_i \otimes C_i$ and nominal tensor $\widehat{T} = \sum_{i=1}^r S_i$. Biased formulas are allowed, so the nominal residual $\widehat{T} - T_{m,n,w}$ may be nonzero. All input and output linear maps are evaluated exactly, while each product $i \in \{1, \dots, r\}$ is independently scaled by $1 + \theta_i$ with $\theta_i \in [-\kappa_i, \kappa_i]$ and worst-case relative radius $\kappa_i = 2^{-b_i}$ for a finite nonnegative real parameter $b_i \ge 0$. For $\omega = (\theta_1, \dots, \theta_r)$ in the perturbation box $\Omega = \prod_{i=1}^r [-\kappa_i, \kappa_i]$, the perturbed tensor is
 \[
-\widehat{T}(\omega) = \sum_{i=1}^r (1 + \delta_i) S_i,
+\widehat{T}(\omega) = \sum_{i=1}^r (1 + \theta_i) S_i,
 \]
 and we assume that the worst-case relative Frobenius error over $\Omega$ satisfies
 \begin{equation}\label{eq:box-xi}
 \max_{\omega \in \Omega}
-\frac{\fnorm{\widehat{T}(\omega) - T_{m,n,w}}}{\sqrt{h}}
+\frac{\fnorm{\widehat{T}(\omega) - T_{m,n,w}}}{\sqrt{Dw}}
 \le \xi
 \end{equation}
 for a tolerance $\xi$ with $0 < \xi < 1$.
 
 \begin{corollary}[Product bit-width lower bounds]\label{cor:bits}
-Let $m, n, w, r \in \N$ satisfy $2 \le w \le \min(m, n)$ and $r \ge D = mn$, and set $h = Dw$ and $\delta = (r - D)/D$. Let $\mathcal{D} = (A_i, B_i, C_i)_{i=1}^r$ be any real bilinear formula for $T_{m,n,w}$, possibly biased, evaluated with exact linear maps and independent product perturbations of worst-case radii $u_i = 2^{-b_i}$ for finite real $b_i \ge 0$. If~\eqref{eq:box-xi} holds with $0 < \xi \le 1/4$, and we set $a_\xi = w^{-2} + \delta + \xi^2$, then
+Let $m, n, w, r \in \N$ satisfy $2 \le w \le \min(m, n)$ and $r \ge D = mn$, and set $\delta = (r - D)/D$. Let $\mathcal{D} = (A_i, B_i, C_i)_{i=1}^r$ be any real bilinear formula for $T_{m,n,w}$, possibly biased, evaluated with exact linear maps and independent product perturbations of worst-case radii $\kappa_i = 2^{-b_i}$ for finite real $b_i \ge 0$. If~\eqref{eq:box-xi} holds with $0 < \xi \le 1/4$, and we set $a_\xi = w^{-2} + \delta + \xi^2$, then
 \begin{equation}\label{eq:box-sum}
 \sum_{i=1}^r (4^{b_i} - 1)
 \ge
-h \max\left\{
+Dw \max\left\{
 \xi^{-2} - 1,\,
 \frac{9}{100 \xi^2 \sqrt{a_\xi}}
 \right\},
@@ -901,7 +912,7 @@ where the first branch is the bound of Liu~\cite[eq.~(26)]{liu-2026} and the sec
 b
 \ge
 \frac{1}{2}\log_2\!\left(
-1 + \frac{h}{r}
+1 + \frac{Dw}{r}
 \max\left\{
 \xi^{-2} - 1,\,
 \frac{9}{100 \xi^2 \sqrt{a_\xi}}
@@ -913,86 +924,86 @@ which relaxes to
 b
 \ge
 \log_2\!\left(\frac{1}{\xi}\right)
-+ \frac{1}{2}\log_2\!\left(\frac{h}{r}\right)
++ \frac{1}{2}\log_2\!\left(\frac{Dw}{r}\right)
 + \frac{1}{4}\log_2\!\left(\frac{1}{a_\xi}\right)
 + \log_2(3/10).
 \end{equation}
 \end{corollary}
 
 \begin{proof}
-We follow the biased endpoint construction and variance identity of Liu~\cite[proof of Prop.~3, after eq.~(26)]{liu-2026}. For each $i \in \{1, \dots, r\}$, since $u_i = 2^{-b_i} \in (0, 1]$, we may take independent random perturbations $\delta_i \in \{-u_i, u_i\}$ with probabilities
+We follow the biased endpoint construction and variance identity of Liu~\cite[proof of Prop.~3, after eq.~(26)]{liu-2026}. For each $i \in \{1, \dots, r\}$, since $\kappa_i = 2^{-b_i} \in (0, 1]$, we may take independent random perturbations $\theta_i \in \{-\kappa_i, \kappa_i\}$ with probabilities
 \[
-\mathbb{P}(\delta_i = u_i) = \frac{1 - u_i}{2},
+\mathbb{P}(\theta_i = \kappa_i) = \frac{1 - \kappa_i}{2},
 \qquad
-\mathbb{P}(\delta_i = -u_i) = \frac{1 + u_i}{2}.
+\mathbb{P}(\theta_i = -\kappa_i) = \frac{1 + \kappa_i}{2}.
 \]
-Then $\mathbb{E}[\delta_i] = -u_i^2$, so the scaled rank-at-most-one tensor $X_i = (1 - u_i^2) S_i$ equals $\mathbb{E}[(1 + \delta_i) S_i]$. Because $\delta_i^2 = u_i^2$ almost surely, the variance of $\delta_i$ is
+Then $\mathbb{E}[\theta_i] = -\kappa_i^2$, so the scaled rank-at-most-one tensor $X_i = (1 - \kappa_i^2) S_i$ equals $\mathbb{E}[(1 + \theta_i) S_i]$. Because $\theta_i^2 = \kappa_i^2$ almost surely, the variance of $\theta_i$ is
 \[
-\operatorname{Var}(\delta_i) = u_i^2 - u_i^4 = u_i^2 (1 - u_i^2).
+\operatorname{Var}(\theta_i) = \kappa_i^2 - \kappa_i^4 = \kappa_i^2 (1 - \kappa_i^2).
 \]
-When $b_i > 0$, we have $u_i \in (0, 1)$ and $S_i = X_i / (1 - u_i^2)$, so
+When $b_i > 0$, we have $\kappa_i \in (0, 1)$ and $S_i = X_i / (1 - \kappa_i^2)$, so
 \[
-\operatorname{Var}(\delta_i)\fnorm{S_i}^2
-= \frac{u_i^2}{1 - u_i^2}\fnorm{X_i}^2
+\operatorname{Var}(\theta_i)\fnorm{S_i}^2
+= \frac{\kappa_i^2}{1 - \kappa_i^2}\fnorm{X_i}^2
 = \frac{\fnorm{X_i}^2}{4^{b_i} - 1}.
 \]
-When $b_i = 0$, we have $u_i = 1$, so $\delta_i = -1$ almost surely, $X_i = 0$, and $\operatorname{Var}(\delta_i) = 0$. Zero-bit sites therefore contribute zero to both the mean and the variance. Setting $I_+ = \{i \in \{1, \dots, r\} \mid b_i > 0\}$ and $\widehat{T}_X = \sum_{i=1}^r X_i$, independence of $\delta_1, \dots, \delta_r$ yields Liu's identity
+When $b_i = 0$, we have $\kappa_i = 1$, so $\theta_i = -1$ almost surely, $X_i = 0$, and $\operatorname{Var}(\theta_i) = 0$. Zero-bit sites therefore contribute zero to both the mean and the variance. Setting $I_+ = \{i \in \{1, \dots, r\} \mid b_i > 0\}$ and $\widehat{T}_X = \sum_{i=1}^r X_i$, independence of $\theta_1, \dots, \theta_r$ yields Liu's identity
 \begin{equation}\label{eq:liu-id}
 \mathbb{E}\fnorm{\widehat{T}(\omega) - T_{m,n,w}}^2
 =
 \fnorm{\widehat{T}_X - T_{m,n,w}}^2
 + \sum_{i \in I_+} \frac{\fnorm{X_i}^2}{4^{b_i} - 1}.
 \end{equation}
-Every realization $\omega = (\delta_1, \dots, \delta_r)$ belongs to $\Omega$, so~\eqref{eq:box-xi} bounds the left-hand side of~\eqref{eq:liu-id} above by $h\xi^2$.
+Every realization $\omega = (\theta_1, \dots, \theta_r)$ belongs to $\Omega$, so~\eqref{eq:box-xi} bounds the left-hand side of~\eqref{eq:liu-id} above by $Dw\xi^2$.
 
-Preserving all $r$ terms, including any zero terms $X_i = 0$ (in particular all sites with $b_i = 0$), the rescaled factors $((1 - u_i^2) A_i, B_i, C_i)_{i=1}^r$ define an admissible $r$-term real bilinear formula $\mathcal{X}$ for $T_{m,n,w}$ with nominal tensor $\widehat{T}_X$ and normalized residual $\varepsilon_X = \fnorm{\widehat{T}_X - T_{m,n,w}} / \sqrt{h}$. Since the variance sum in~\eqref{eq:liu-id} is nonnegative, $h\varepsilon_X^2 \le h\xi^2$, and hence $\varepsilon_X \le \xi \le 1/4$.
+Preserving all $r$ terms, including any zero terms $X_i = 0$ (in particular all sites with $b_i = 0$), the rescaled factors $((1 - \kappa_i^2) A_i, B_i, C_i)_{i=1}^r$ define an admissible $r$-term real bilinear formula $\mathcal{X}$ for $T_{m,n,w}$ with nominal tensor $\widehat{T}_X$ and normalized residual $\varepsilon_X = \fnorm{\widehat{T}_X - T_{m,n,w}} / \sqrt{Dw}$. Since the variance sum in~\eqref{eq:liu-id} is nonnegative, $Dw\varepsilon_X^2 \le Dw\xi^2$, and hence $\varepsilon_X \le \xi \le 1/4$.
 
-We now derive both branches of~\eqref{eq:box-sum}. Because $X_i = 0$ and $4^{b_i} - 1 = 0$ for $i \notin I_+$, we have $\Gamma(\mathcal{X}) = \sum_{i \in I_+} \fnorm{X_i}$ and $\sum_{i \in I_+} (4^{b_i} - 1) = \sum_{i=1}^r (4^{b_i} - 1)$. For the first branch, the nuclear norm baseline~\eqref{eq:baseline-intro} gives $h \le \sqrt{h}\fnorm{\widehat{T}_X - T_{m,n,w}} + \sum_{i \in I_+} \fnorm{X_i}$. Applying the Cauchy--Schwarz inequality with weights $\sqrt{h}$ and $\sqrt{4^{b_i} - 1}$ for $i \in I_+$ together with~\eqref{eq:liu-id} yields
-\[
-h^2
-\le
-\left(h + \sum_{i=1}^r (4^{b_i} - 1)\right)
+We now derive both branches of~\eqref{eq:box-sum}. Because $X_i = 0$ and $4^{b_i} - 1 = 0$ for $i \notin I_+$, we have $\Gamma(\mathcal{X}) = \sum_{i \in I_+} \fnorm{X_i}$ and $\sum_{i \in I_+} (4^{b_i} - 1) = \sum_{i=1}^r (4^{b_i} - 1)$. For the first branch, the nuclear norm baseline~\eqref{eq:baseline-intro} gives $Dw \le \sqrt{Dw}\fnorm{\widehat{T}_X - T_{m,n,w}} + \sum_{i \in I_+} \fnorm{X_i}$. Applying the Cauchy--Schwarz inequality with weights $\sqrt{Dw}$ and $\sqrt{4^{b_i} - 1}$ for $i \in I_+$ together with~\eqref{eq:liu-id} yields
+\begin{align*}
+(Dw)^2
+&\le
+\left(Dw + \sum_{i=1}^r (4^{b_i} - 1)\right)
 \left(
 \fnorm{\widehat{T}_X - T_{m,n,w}}^2
 + \sum_{i \in I_+} \frac{\fnorm{X_i}^2}{4^{b_i} - 1}
-\right)
-\le
-\left(h + \sum_{i=1}^r (4^{b_i} - 1)\right) h\xi^2,
-\]
-which rearranges to Liu's bound $\sum_{i=1}^r (4^{b_i} - 1) \ge h(\xi^{-2} - 1)$ from~\cite[eq.~(26)]{liu-2026}.
+\right) \\
+&\le
+\left(Dw + \sum_{i=1}^r (4^{b_i} - 1)\right) Dw\xi^2,
+\end{align*}
+which rearranges to Liu's bound $\sum_{i=1}^r (4^{b_i} - 1) \ge Dw(\xi^{-2} - 1)$ from~\cite[eq.~(26)]{liu-2026}.
 
 For the second branch, applying Theorem~\ref{thm:main} to the $r$-term formula $\mathcal{X}$ and using $\varepsilon_X \le \xi \le 1/4$ gives
 \[
 \Gamma(\mathcal{X})
 \ge
-\frac{3h}{10}\bigl(w^{-2} + \delta + \varepsilon_X^2\bigr)^{-1/4}
+\frac{3Dw}{10}\bigl(w^{-2} + \delta + \varepsilon_X^2\bigr)^{-1/4}
 \ge
-\frac{3h}{10} a_\xi^{-1/4}.
+\frac{3Dw}{10} a_\xi^{-1/4}.
 \]
-Applying weighted Cauchy--Schwarz to $\Gamma(\mathcal{X}) = \sum_{i \in I_+} \fnorm{X_i}$ and bounding the variance sum in~\eqref{eq:liu-id} by $h\xi^2$ yields
+Applying weighted Cauchy--Schwarz to $\Gamma(\mathcal{X}) = \sum_{i \in I_+} \fnorm{X_i}$ and bounding the variance sum in~\eqref{eq:liu-id} by $Dw\xi^2$ yields
 \[
-\frac{9h^2}{100 \sqrt{a_\xi}}
+\frac{9(Dw)^2}{100 \sqrt{a_\xi}}
 \le
 \Gamma(\mathcal{X})^2
 \le
 \left(\sum_{i \in I_+} (4^{b_i} - 1)\right)
 \left(\sum_{i \in I_+} \frac{\fnorm{X_i}^2}{4^{b_i} - 1}\right)
 \le
-\left(\sum_{i=1}^r (4^{b_i} - 1)\right) h\xi^2.
+\left(\sum_{i=1}^r (4^{b_i} - 1)\right) Dw\xi^2.
 \]
-Dividing by $h\xi^2$ establishes the second branch of~\eqref{eq:box-sum}.
+Dividing by $Dw\xi^2$ establishes the second branch of~\eqref{eq:box-sum}.
 When $b_1 = \dots = b_r = b \ge 0$, the left-hand side of~\eqref{eq:box-sum} equals $r(4^b - 1)$, and solving for $b$ produces~\eqref{eq:box-common}. Retaining only the second branch and dropping the additive $1$ inside the logarithm yields~\eqref{eq:box-relaxed}.
 \end{proof}
 
 To compare the two branches of~\eqref{eq:box-common} at a common bit width, write
 \[
 b_{\mathrm{Liu}}
-= \frac{1}{2}\log_2\!\left(1 + \frac{h}{r}(\xi^{-2} - 1)\right),
+= \frac{1}{2}\log_2\!\left(1 + \frac{Dw}{r}(\xi^{-2} - 1)\right),
 \qquad
 b_{\mathrm{cor}}
-= \frac{1}{2}\log_2\!\left(1 + \frac{9h}{100 r \xi^2 \sqrt{a_\xi}}\right),
+= \frac{1}{2}\log_2\!\left(1 + \frac{9Dw}{100 r \xi^2 \sqrt{a_\xi}}\right),
 \]
-so that~\eqref{eq:box-common} reads $b \ge \max\{b_{\mathrm{Liu}}, b_{\mathrm{cor}}\}$. Using $r/h = (1 + \delta)/w$ and multiplying numerator and denominator of the logarithmic argument ratio by $(r/h)\xi^2$, we obtain the exact additive comparison
+so that~\eqref{eq:box-common} reads $b \ge \max\{b_{\mathrm{Liu}}, b_{\mathrm{cor}}\}$. Using $r/(Dw) = (1 + \delta)/w$ and multiplying numerator and denominator of the logarithmic argument ratio by $(r/(Dw))\xi^2$, we obtain the exact additive comparison
 \begin{equation}\label{eq:box-ratio}
 b_{\mathrm{cor}} - b_{\mathrm{Liu}}
 =
@@ -1009,7 +1020,7 @@ b_{\mathrm{cor}} - b_{\mathrm{Liu}}
 \longrightarrow +\infty.
 \]
 
-All comparisons in this section stay within the exact-linear-map, independent worst-case multiplicative product-perturbation model and make no claims about physical floating-point rounding or total bit sums $\sum_{i=1}^r b_i$. For nonuniform widths,~\eqref{eq:box-sum} bounds only $\sum_{i=1}^r (4^{b_i} - 1)$, and~\eqref{eq:box-ratio} compares only against the common-width form of~\cite[eq.~(26)]{liu-2026}. At $r > h$, specializing~\cite[Proposition~2, eq.~(24)]{liu-2026} to common width $b$ keeps the $j = 0$ term $4^{-b} h$, giving $b \ge \log_2(1/\xi)$. All results in Section~\ref{sec:box}, including the relaxed bound with offset $\log_2(3/10)$ derived from Theorem~\ref{thm:main}, are proved on paper without Lean~4 certification.
+All comparisons in this section stay within the independent box perturbation model with exact linear maps and worst-case multiplicative product perturbations, and make no claims about physical floating-point rounding or total bit sums $\sum_{i=1}^r b_i$. For nonuniform widths,~\eqref{eq:box-sum} bounds only $\sum_{i=1}^r (4^{b_i} - 1)$, and~\eqref{eq:box-ratio} compares only against the common-width form $b_{\mathrm{Liu}}$ of~\cite[eq.~(26)]{liu-2026}. At a common width $b$, the radii $\kappa_1 = \dots = \kappa_r = 2^{-b}$ in the sum $\sum_{j=0}^r (\kappa_{j+1}^2 - \kappa_j^2)(\Delta^{\mathrm{L}}_j)^2$ of~\cite[Proposition~2, eq.~(24)]{liu-2026} (with $\kappa_0 = 0$ and $\kappa_{r+1} = 1$) coincide, so the intermediate terms ($1 \le j \le r - 1$) vanish and~\eqref{eq:box-xi} gives $Dw\xi^2 \ge 4^{-b} Dw + (1 - 4^{-b})(\Delta^{\mathrm{L}}_r)^2$, where $\Delta^{\mathrm{L}}_j$ (denoted $\Delta_j$ in~\cite{liu-2026}) is the infimum Frobenius distance from $T_{m,n,w}$ to sums of $j$ rank-at-most-one tensors (with $(\Delta^{\mathrm{L}}_0)^2 = Dw$). For $r \ge Dw$, padding the classical formula with zero terms gives $\Delta^{\mathrm{L}}_r = 0$, and the bound reduces to its $j = 0$ term $b \ge \log_2(1/\xi)$, which is at least as strong as $b_{\mathrm{Liu}}$ (with equality at $r = Dw$). For $D \le r < Dw$, which contains all cases where Corollary~\ref{cor:bits} can improve on~\cite[eq.~(26)]{liu-2026} (since $r \ge Dw$ implies $\delta \ge w - 1 \ge 1$ and hence $(1 - \xi^2)\sqrt{a_\xi} > 15/16 > 9/100$), we have $Dw/r > 1$, so $b_{\mathrm{Liu}}$ strictly exceeds the $j = 0$ bound $\log_2(1/\xi)$. Obtaining an explicit bound from~\cite[Proposition~2]{liu-2026} stronger than its $j = 0$ term requires a positive lower bound on $\Delta^{\mathrm{L}}_r$; without additional information on $\Delta^{\mathrm{L}}_r$, we therefore use $b_{\mathrm{Liu}}$ as our common-width baseline in~\eqref{eq:box-ratio}. All results in Section~\ref{sec:box}, including the relaxed bound with offset $\log_2(3/10)$ derived from Theorem~\ref{thm:main}, are proved on paper without Lean~4 certification.
 
 \appendix
 
@@ -1051,13 +1062,13 @@ a = \frac{1}{w^2} + \frac{r - D}{D} + \frac{E}{Dw}
 \]
 satisfies $a \ge w^{-2} > 0$, and multiplying $a$ by $D w^2 > 0$ yields $D + (r - D) w^2 + w E > 0$. Because $\Gamma \ge 0$ and $D w > 0$, raising both sides of \eqref{eq:main} to the fourth power is an equivalence, giving
 \[
-\Gamma \ge \frac{3Dw}{10}\left(\frac{H}{Dw^2}\right)^{-1/4}
+\Gamma \ge \frac{3Dw}{10}\left(\frac{\Lambda}{Dw^2}\right)^{-1/4}
 \iff
-\Gamma^4 \ge \frac{81D^5w^6}{10000H}
+\Gamma^4 \ge \frac{81D^5w^6}{10000\Lambda}
 \iff
-81D^5w^6 \le 10000H\Gamma^4,
+81D^5w^6 \le 10000\Lambda\,\Gamma^4,
 \]
-where $H=D+(r-D)w^2+wE$. Hence \texttt{R3ThreeTenths.target\_prop} is logically equivalent to Theorem~\ref{thm:main}.
+where $\Lambda=D+(r-D)w^2+wE$. Hence \texttt{R3ThreeTenths.target\_prop} is logically equivalent to Theorem~\ref{thm:main}.
 
 In \texttt{lean/R3ThreeTenths.lean}, the verified declaration is
 \[
@@ -1069,7 +1080,7 @@ The module imports \texttt{lean/R3.lean} for its auxiliary lemmas. That file ret
 
 \subsection*{The six auxiliary lemmas in the Lean proof}
 
-In this proof guide we write $d=mn$, $N=dw$, $e=E$, $g=\Gamma(\mathcal D)$ for the unnormalized growth factor, $H=d+(r-d)w^2+we$, $R=w(r-d)+e$, and $\delta=(r-d)/d$.
+In this proof guide we write $d=mn$, $N=dw$, $e=E$, $g=\Gamma(\mathcal D)$ for the unnormalized growth factor, $\Lambda=d+(r-d)w^2+we$, $R=w(r-d)+e$, and $\delta=(r-d)/d$.
 
 \paragraph{L1. Small-regime base bound.}
 For all natural numbers $m,n,w,r$ and every real bilinear formula $\mathcal D=(A_\nu,B_\nu,C_\nu)_{\nu=1}^r$ of sizes $m\times n$, $n\times w$, and $m\times w$, we have
@@ -1081,32 +1092,6 @@ The pointwise inequality on diagonal entries follows from
 16(q-1)^2+8q-7=(4q-3)^2\ge 0.
 \]
 Extending the sum of squared diagonal residuals to the full residual energy $e$ and applying \texttt{Candidate.rTerm} to each term yields $7N\le 16e+8g$.
-
-\paragraph{L3. Scale parameter.}
-For all real numbers $d>0$, $w>0$, $u\ge 0$, and $e\ge 0$, setting $R=wu+e$ and $H=d+uw^2+we$, there exists a real number $y$ satisfying
-\[
-y=\sqrt{\frac{dw^2}{H}},\quad
-0<y\le w,\quad
-y^2H=dw^2,\quad
-y^2e\le y^2R\le N.
-\]
-Indeed, $H=d+wR\ge d>0$, so the square root $y=\sqrt{dw^2/H}$ is positive and satisfies $y^2H=dw^2$. Multiplying $d\le H$ by $y^2$ and cancelling $d>0$ yields $y\le w$, while expanding $y^2H=dw^2$ gives $wy^2R\le dw^2$ and hence $y^2e\le y^2R\le N$. In the main theorem we apply this with $u=r-d$.
-
-\paragraph{L4. Small-$y$ regime.}
-For all real numbers $N\ge 0$, $e\ge 0$, and $y>0$ satisfying $16e\le N$, $y^2e\le N$, and $y\le 15/2$, we have
-\[
-12N\sqrt{y}+80e\le 35N.
-\]
-We split at $y=25/4$. If $y\le 25/4$, then $\sqrt{y}\le 5/2$ and $16e\le N$ give $12N\sqrt{y}+80e\le 30N+5N$. If $25/4\le y\le 15/2$, then $\sqrt{y}\le 137/50$ and $(25/4)^2e\le y^2e\le N$ yields $625e\le 16N$, so
-\[
-12N\sqrt{y}+80e
-\le\frac{4366}{125}N<35N,
-\]
-with $N>0$ in the main goal. Combining this with five times L1 for $y\le 15/2$ yields
-\[
-12N\sqrt{y}+80e\le 35N\le 80e+40g,
-\]
-and therefore $3N\sqrt{y}\le 10g$.
 
 \paragraph{L2. Averaged window inequality.}
 For all natural numbers $m,n,w,r,k$ satisfying $3\le k\le w$ and $d\le r$ and every real bilinear formula $\mathcal D=(A_\nu,B_\nu,C_\nu)_{\nu=1}^r$, we have
@@ -1135,19 +1120,31 @@ For $k\ge 3$,
 \]
 so applying $\rho+\sigma=\eta^2$ recovers the per-window coefficients $7$, $10$, and $14$.
 
-\paragraph{L6. Window choice.}
-For every natural number $w$ and all real numbers $N\ge 0$, $R$, and $y$ satisfying $15/2\le y\le w$ and $y^2R\le N$, there exists a natural number $k$ with $3\le k\le w$ and
+\paragraph{L3. Scale parameter.}
+For all real numbers $d>0$, $w>0$, $u\ge 0$, and $e\ge 0$, setting $R=wu+e$ and $\Lambda=d+uw^2+we$, there exists a real number $y$ satisfying
 \[
-3N\sqrt{y}+14k^2\sqrt{k}\,R\le 7N\sqrt{k}.
+y=\sqrt{\frac{dw^2}{\Lambda}},\quad
+0<y\le w,\quad
+y^2\Lambda=dw^2,\quad
+y^2e\le y^2R\le N.
 \]
-Taking $k=\lfloor 2y/5\rfloor$ for $y\ge 15/2$ ensures
+Indeed, $\Lambda=d+wR\ge d>0$, so the square root $y=\sqrt{dw^2/\Lambda}$ is positive and satisfies $y^2\Lambda=dw^2$. Multiplying $d\le \Lambda$ by $y^2$ and cancelling $d>0$ yields $y\le w$, while expanding $y^2\Lambda=dw^2$ gives $wy^2R\le dw^2$ and hence $y^2e\le y^2R\le N$. In the main theorem we apply this with $u=r-d$.
+
+\paragraph{L4. Small-$y$ regime.}
+For all real numbers $N\ge 0$, $e\ge 0$, and $y>0$ satisfying $16e\le N$, $y^2e\le N$, and $y\le 15/2$, we have
 \[
-k=\lfloor 2y/5\rfloor,\qquad
-3\le k\le w,\qquad
-t=\sqrt{k/y},\qquad
-\frac{1}{4}\le t^2\le\frac{2}{5}.
+12N\sqrt{y}+80e\le 35N.
 \]
-Combining $k^2R=t^4y^2R\le t^4N$ with L5 yields $3N\sqrt{y}+14k^2\sqrt{k}\,R\le 7N\sqrt{k}$.
+We split at $y=25/4$. If $y\le 25/4$, then $\sqrt{y}\le 5/2$ and $16e\le N$ give $12N\sqrt{y}+80e\le 30N+5N$. If $25/4\le y\le 15/2$, then $\sqrt{y}\le 137/50$ and $(25/4)^2e\le y^2e\le N$ yields $625e\le 16N$, so
+\[
+12N\sqrt{y}+80e
+\le\frac{4366}{125}N<35N,
+\]
+with $N>0$ in the main goal. Combining this with five times L1 for $y\le 15/2$ yields
+\[
+12N\sqrt{y}+80e\le 35N\le 80e+40g,
+\]
+and therefore $3N\sqrt{y}\le 10g$.
 
 \paragraph{L5. Polynomial bound.}
 For every real number $t\ge 0$ satisfying $1\le 4t^2$ and $5t^2\le 2$, we have
@@ -1169,8 +1166,22 @@ we obtain
 \]
 With L6 this cancels the error term in L2 exactly, giving $3N\sqrt{y}\le 10g$ for $y\ge 15/2$ as well. The two regimes cover all positive $y$, including the boundary $y=15/2$.
 
+\paragraph{L6. Window choice.}
+For every natural number $w$ and all real numbers $N\ge 0$, $R$, and $y$ satisfying $15/2\le y\le w$ and $y^2R\le N$, there exists a natural number $k$ with $3\le k\le w$ and
+\[
+3N\sqrt{y}+14k^2\sqrt{k}\,R\le 7N\sqrt{k}.
+\]
+Taking $k=\lfloor 2y/5\rfloor$ for $y\ge 15/2$ ensures
+\[
+k=\lfloor 2y/5\rfloor,\qquad
+3\le k\le w,\qquad
+t=\sqrt{k/y},\qquad
+\frac{1}{4}\le t^2\le\frac{2}{5}.
+\]
+Combining $k^2R=t^4y^2R\le t^4N$ with L5 yields $3N\sqrt{y}+14k^2\sqrt{k}\,R\le 7N\sqrt{k}$.
+
 \paragraph{Conclusion.}
-Substituting $H/256$ and $5g/48$ into \texttt{Candidate.rFinish} uses the exact identity
+Substituting $\Lambda/256$ and $5g/48$ into \texttt{Candidate.rFinish} uses the exact identity
 \[
 81\cdot 128^4\cdot\frac{1}{256}
 \left(\frac{5}{48}\right)^4
@@ -1179,12 +1190,12 @@ Substituting $H/256$ and $5g/48$ into \texttt{Candidate.rFinish} uses the exact 
 Raising $3N\sqrt{y}\le 10g$ directly to the fourth power gives the same final bound from
 \[
 81d^4w^4y^2\le 10000g^4,\qquad
-y^2H=dw^2.
+y^2\Lambda=dw^2.
 \]
 
 \section{Disclosure on AI Use}\label{app:ai}
 
-I selected rectangular matrix multiplication as the research area and supervised an automated research workflow. AI agents proposed the specific problem, developed the mathematical proofs, drafted and revised the manuscript, and produced the formalization. Separate automated reviewers examined the proof of Theorem~\ref{thm:main} and its supporting lemmas. A proof assistant's kernel checked a formal proof of the fourth-power formulation of Theorem~\ref{thm:main} (Appendix~\ref{app:lean}).
+I selected rectangular matrix multiplication as the research area and supervised an automated research workflow. AI agents, mainly OpenAI GPT-6.3 Astra together with Google Gemini~4 and Anthropic Claude models, proposed the specific problem, developed the mathematical proofs, drafted and revised the manuscript, and produced the formalization. Separate automated reviewers examined the proof of Theorem~\ref{thm:main} and its supporting lemmas. A proof assistant's kernel checked a formal proof of the fourth-power formulation of Theorem~\ref{thm:main} (Appendix~\ref{app:lean}).
 
 I reviewed the hypotheses and conclusion of Theorem~\ref{thm:main}, the main ideas of its proof, and the scope of the formal verification. I checked that the formal statement corresponds to the theorem. I have not independently verified every step of the proofs in this paper. The formal verification reported here does not cover the applications in Section~\ref{sec:consequences}, the window bounds in Section~\ref{sec:sharper}, or the bit-width estimates in Section~\ref{sec:box}. I take responsibility for the contents of this paper and welcome corrections.
 
@@ -1254,13 +1265,16 @@ Foundations of Computational Mathematics \textbf{16} (2016), 779--811,
 \bibitem{desilva-lim-2008}
 Vin de Silva and Lek-Heng Lim,
 \emph{Tensor rank and the ill-posedness of the best low-rank approximation problem},
-preprint, April 2008 (v2),
+SIAM Journal on Matrix Analysis and Applications \textbf{30}(3) (2008), 1084--1127,
+\href{https://doi.org/10.1137/06066518X}{\texttt{doi:10.1137/06066518X}},
 \href{https://arxiv.org/abs/math/0607647v2}{\texttt{arXiv:math/0607647v2}}.
 
 \bibitem{dumas-pernet-sedoglavic-2024}
 Jean-Guillaume Dumas, Cl{\'e}ment Pernet, and Alexandre Sedoglavic,
 \emph{Strassen's algorithm is not optimally accurate},
-preprint, June 2024 (v2),
+in Proceedings of the 2024 International Symposium on Symbolic and Algebraic Computation
+(ISSAC~'24), ACM, New York, 2024, pp.~254--263 (corollary numbers refer to the arXiv preprint),
+\href{https://doi.org/10.1145/3666000.3669697}{\texttt{doi:10.1145/3666000.3669697}},
 \href{https://arxiv.org/abs/2402.05630v2}{\texttt{arXiv:2402.05630v2}}.
 
 \bibitem{dumas-pernet-sedoglavic-2026}
@@ -1278,7 +1292,9 @@ preprint, October 2026 (v1),
 \bibitem{friedland-lim}
 Shmuel Friedland and Lek-Heng Lim,
 \emph{Nuclear Norm of Higher-Order Tensors},
-preprint, May 2016,
+Mathematics of Computation \textbf{87}(311) (2018), 1255--1281,
+\href{https://doi.org/10.1090/mcom/3239}{\texttt{doi:10.1090/mcom/3239}},
+(equation numbers refer to the journal version),
 \href{https://arxiv.org/abs/1410.6072v3}{\texttt{arXiv:1410.6072v3}}.
 
 \bibitem{higham-2002}
@@ -1286,6 +1302,13 @@ Nicholas J. Higham,
 \emph{Accuracy and Stability of Numerical Algorithms},
 2nd ed., Society for Industrial and Applied Mathematics, 2002,
 \href{https://doi.org/10.1137/1.9780898718027}{\texttt{doi:10.1137/1.9780898718027}}.
+
+\bibitem{landsberg-2014}
+J. M. Landsberg,
+\emph{New Lower Bounds for the Rank of Matrix Multiplication},
+SIAM Journal on Computing \textbf{43}(1) (2014), 144--149 (theorem numbers refer to the arXiv preprint),
+\href{https://doi.org/10.1137/120880276}{\texttt{doi:10.1137/120880276}},
+\href{https://arxiv.org/abs/1206.1530v2}{\texttt{arXiv:1206.1530v2}}.
 
 \bibitem{lee-2026}
 Keewoo Lee,
@@ -1312,6 +1335,24 @@ Webb Miller,
 SIAM Journal on Computing \textbf{4}(2) (1975), 97--107,
 \href{https://doi.org/10.1137/0204009}{\texttt{doi:10.1137/0204009}}.
 
+\bibitem{nielsen-2026a}
+Kasper Nielsen,
+\emph{Product count and coefficient growth in matrix multiplication},
+research note, 12 December 2026 (Version 1), AI-assisted and not peer reviewed,
+\href{https://github.com/kasper0406/math/blob/0868e3d71458ce8e4556e86b26c4e257de307850/preprints/Rank-and-growth-in-matrix-multiplication-December-12-2026/paper.pdf}{\texttt{github.com/kasper0406/math}}, file \texttt{paper.pdf} at commit \texttt{0868e3d}.
+
+\bibitem{nielsen-2026b}
+Kasper Nielsen,
+\emph{A rank-dependent growth bound for matrix multiplication},
+research note, 13 December 2026 (Version 1), AI-assisted and not peer reviewed,
+\href{https://github.com/kasper0406/math/blob/0868e3d71458ce8e4556e86b26c4e257de307850/preprints/A-rank-dependent-growth-bound-for-matrix-multiplication-December-13-2026/paper.pdf}{\texttt{github.com/kasper0406/math}}, file \texttt{paper.pdf} at commit \texttt{0868e3d}.
+
+\bibitem{nielsen-2026c}
+Kasper Nielsen,
+\emph{An additive growth bound for every product count},
+Lean documentation note~037, 14 December 2026,
+\href{https://github.com/kasper0406/math/blob/0868e3d71458ce8e4556e86b26c4e257de307850/lean/docs/037.md}{\texttt{github.com/kasper0406/math}}, file \texttt{037.md} at commit \texttt{0868e3d}.
+
 \bibitem{strassen-1969}
 Volker Strassen,
 \emph{Gaussian elimination is not optimal},
@@ -1321,7 +1362,8 @@ Numerische Mathematik \textbf{13}(4) (1969), 354--356,
 \bibitem{tichavsky}
 Petr Tichavsk\'y, Anh Huy Phan, and Andrzej Cichocki,
 \emph{Numerical CP Decomposition of Some Difficult Tensors},
-preprint, March 2016,
+Journal of Computational and Applied Mathematics \textbf{317} (2017), 362--370 (section numbers refer to the arXiv preprint),
+\href{https://doi.org/10.1016/j.cam.2016.12.007}{\texttt{doi:10.1016/j.cam.2016.12.007}},
 \href{https://arxiv.org/abs/1603.01372v1}{\texttt{arXiv:1603.01372v1}}.
 
 \bibitem{tunc-2026}
@@ -1342,6 +1384,12 @@ Przemys\l{}aw Uzna\'nski,
 preprint dated 16 December 2026,
 \href{https://github.com/izulin/thinmatmul/tree/e922bf6c181bb0025560e58036aafc817cf1a327}{\texttt{github.com/izulin/thinmatmul}},
 git revision \texttt{e922bf6c\allowbreak 181bb002\allowbreak 5560e580\allowbreak 36aafc81\allowbreak 7cf1a327}.
+\bibitem{vermeylen-vanbarel-2023}
+Charlotte Vermeylen and Marc Van Barel,
+\emph{Stability Improvements for Fast Matrix Multiplication},
+preprint, October 2023,
+\href{https://arxiv.org/abs/2310.02794v1}{\texttt{arXiv:2310.02794v1}}.
+
 \bibitem{xie}
 Shuxiao Xie, Shuyang Xie, Yuan Cao, Dezhi Ran, Wei Yang, and Tao Xie,
 \emph{Fast Matrix Multiplication in fp8: Certified Coefficient Optimization and Measured Error},

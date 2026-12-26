@@ -7,7 +7,7 @@ This guide links the [paper](R3.pdf), the [source](R3.tex), and the [verificatio
 - **Section 1** introduces the growth-factor problem and states Theorem 1.1, $\Gamma(\mathcal{D}) \ge \frac{3}{10}Dw(w^{-2} + \delta + \varepsilon^2)^{-1/4}$ for $2 \le w \le \min(m, n)$, $D = mn$, $r \ge D$, $\delta = (r - D)/D$, and normalized Frobenius error $\varepsilon \le 1/4$.
 - **Section 2** collects notation, basic Frobenius estimates, and a high-level roadmap of the proof.
 - **Section 3** proves Theorem 1.1 using Theorem 6.1. The latter uses Lemmas 3.1 and 3.2 and is independent of Theorem 1.1.
-- **Section 4** applies these bounds to thin rectangular matrix multiplication, including the real specialization of [Uznański’s construction](https://github.com/izulin/thinmatmul/tree/e922bf6c181bb0025560e58036aafc817cf1a327).
+- **Section 4** applies these bounds to thin rectangular matrix multiplication and, assuming Uznański’s Theorem 1.1, to the real specialization of [Uznański’s construction](https://github.com/izulin/thinmatmul/tree/e922bf6c181bb0025560e58036aafc817cf1a327).
 - **Section 5** records scope, finite-size comparisons, and limitations.
 - **Section 6** proves the general cyclic-window bound and the exact finite-width corollary.
 - **Section 7** derives the perturbation budget and compares common bit widths with Liu eq. (26).
@@ -29,13 +29,13 @@ In Section 3, $g=\Gamma/(Dw)$. In Appendix A and the Lean declaration, $g=\Gamma
 
 | Part | Manuscript | Formal declaration |
 | --- | --- | --- |
-| L1. Small-regime base bound | [L1074–1083](R3.tex#L1074-L1083) | [`auxB140000L1`](lean/R3ThreeTenths.lean#L601-L635) |
-| L2. Averaged window inequality | [L1111–1136](R3.tex#L1111-L1136) | [`auxB140000L2`](lean/R3ThreeTenths.lean#L637-L680) |
-| L3. Scale parameter | [L1085–1093](R3.tex#L1085-L1093) | [`auxB140000L3`](lean/R3ThreeTenths.lean#L682-L709) |
-| L4. Small-$y$ regime | [L1095–1109](R3.tex#L1095-L1109) | [`auxB140000L4`](lean/R3ThreeTenths.lean#L711-L729) |
-| L5. Polynomial bound | [L1152–1170](R3.tex#L1152-L1170) | [`auxB140000L5`](lean/R3ThreeTenths.lean#L731-L745) |
-| L6. Window choice | [L1138–1150](R3.tex#L1138-L1150) | [`auxB140000L6`](lean/R3ThreeTenths.lean#L747-L786) |
-| Theorem 1.1 | [L131–141](R3.tex#L131-L141) · [L353–407](R3.tex#L353-L407) | [`target_prop`](lean/R3ThreeTenths.lean#L5-L32) · [`target`](lean/R3ThreeTenths.lean#L788-L825) |
+| L1. Small-regime base bound | [L1085–1094](R3.tex#L1085-L1094) | [`auxB140000L1`](lean/R3ThreeTenths.lean#L601-L635) |
+| L2. Averaged window inequality | [L1096–1121](R3.tex#L1096-L1121) | [`auxB140000L2`](lean/R3ThreeTenths.lean#L637-L680) |
+| L3. Scale parameter | [L1123–1131](R3.tex#L1123-L1131) | [`auxB140000L3`](lean/R3ThreeTenths.lean#L682-L709) |
+| L4. Small-$y$ regime | [L1133–1147](R3.tex#L1133-L1147) | [`auxB140000L4`](lean/R3ThreeTenths.lean#L711-L729) |
+| L5. Polynomial bound | [L1149–1167](R3.tex#L1149-L1167) | [`auxB140000L5`](lean/R3ThreeTenths.lean#L731-L745) |
+| L6. Window choice | [L1169–1181](R3.tex#L1169-L1181) | [`auxB140000L6`](lean/R3ThreeTenths.lean#L747-L786) |
+| Theorem 1.1 | [L131–141](R3.tex#L131-L141) · [L355–409](R3.tex#L355-L409) | [`target_prop`](lean/R3ThreeTenths.lean#L5-L32) · [`target`](lean/R3ThreeTenths.lean#L788-L825) |
 
 ## Perturbation bounds and scope
 

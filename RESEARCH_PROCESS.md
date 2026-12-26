@@ -2,7 +2,7 @@
 
 ## Roles and Review Status
 
-I selected rectangular matrix multiplication as the research area and supervised an automated research workflow. AI agents proposed the specific problem, developed the mathematical proofs, drafted and revised the manuscript, and produced the formalization. Separate automated reviewers examined the proof of Theorem 1.1 and its supporting lemmas. A proof assistant's kernel checked a formal proof of the fourth-power formulation of Theorem 1.1 (Appendix A).
+I selected rectangular matrix multiplication as the research area and supervised an automated research workflow. AI agents, mainly OpenAI GPT-6.3 Astra together with Google Gemini 4 and Anthropic Claude models, proposed the specific problem, developed the mathematical proofs, drafted and revised the manuscript, and produced the formalization. Separate automated reviewers examined the proof of Theorem 1.1 and its supporting lemmas. A proof assistant's kernel checked a formal proof of the fourth-power formulation of Theorem 1.1 (Appendix A).
 
 I reviewed the hypotheses and conclusion of Theorem 1.1, the main ideas of its proof, and the scope of the formal verification. I checked that the formal statement corresponds to the theorem. I have not independently verified every step of the proofs in this paper. The formal verification reported here does not cover the applications in Section 4, the window bounds in Section 6, or the bit-width estimates in Section 7. I take responsibility for the contents of this paper and welcome corrections.
 
